@@ -11,12 +11,14 @@ const TABS = ['review', 'pegouts', 'pegins'];
 const ZERO_HASH = /^0+$/;
 
 // Known-stale mainnet peg-outs hidden from the review queue by default
-// (dust/loan-liquidation leftovers that will never get an msig proposal).
+// (dust/loan-liquidation leftovers and held compromised-key peg-outs that will
+// never get an msig proposal).
 const HIDDEN_REVIEW_PEGOUTS = new Set([
   'v.libre:220', 'v.libre:219', 'v.libre:218', 'v.libre:217', 'v.libre:216',
   'v.libre:215', 'v.libre:214', 'v.libre:213', 'v.libre:212', 'v.libre:211',
   'v.libre:210',
-  'x.libre:295', 'x.libre:287', 'x.libre:285', 'x.libre:283',
+  'x.libre:298', 'x.libre:295', 'x.libre:287', 'x.libre:285', 'x.libre:283',
+  't.libre:21',
 ]);
 
 const rowHash = (row) => row.btc_hash || row.eth_tx_hash || row.tx_hash || '';
